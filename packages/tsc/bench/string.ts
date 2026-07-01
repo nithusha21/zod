@@ -11,8 +11,8 @@ await gen.generate({
   numSchemas: 0,
   numKeys: 0,
   custom: `
-  export const schema = z.string();
-  export type schema = z.infer<typeof schema>;
+  const schema = z.string();
+  type schema = z.infer<typeof schema>;
   `,
 });
 
@@ -26,8 +26,8 @@ await gen.generate({
   numSchemas: 0,
   numKeys: 0,
   custom: `
-  export const schema = z.string();
-  export type schema = z.infer<typeof schema>;
+  const schema = z.string();
+  type schema = z.infer<typeof schema>;
   `,
 });
 
