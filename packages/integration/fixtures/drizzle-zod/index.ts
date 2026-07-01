@@ -10,10 +10,10 @@ z.string();
 
 const labelEnum = pgEnum("label", ["a", "b"]);
 
-export const table = pgTable("table", {
+const table = pgTable("table", {
   id: serial("id").primaryKey(),
   labels: labelEnum("labels").array(),
 });
 
 // This line was causing "Type instantiation is excessively deep" before the fix
-export const schema = createInsertSchema(table);
+const schema = createInsertSchema(table);
