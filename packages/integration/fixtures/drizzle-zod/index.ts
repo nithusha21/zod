@@ -16,4 +16,4 @@ export const table = pgTable("table", {
 });
 
 // This line was causing "Type instantiation is excessively deep" before the fix
-export const schema = createInsertSchema(table);
+const schema = createInsertSchema(table);
