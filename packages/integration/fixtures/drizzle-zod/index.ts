@@ -10,7 +10,7 @@ z.string();
 
 const labelEnum = pgEnum("label", ["a", "b"]);
 
-export const table = pgTable("table", {
+const table = pgTable("table", {
   id: serial("id").primaryKey(),
   labels: labelEnum("labels").array(),
 });
