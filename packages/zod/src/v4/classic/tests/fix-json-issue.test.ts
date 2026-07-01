@@ -9,7 +9,7 @@ const DataType = object({
 type DataType = _infer<typeof DataType>;
 
 // biome-ignore lint/suspicious/noExportsInTest: This export is required to reproduce TS4023
-export const Container = object({
+const Container = object({
   contained: pipe(
     nullable(DataType),
     transform<DataType | null>(
