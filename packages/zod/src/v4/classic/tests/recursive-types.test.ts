@@ -558,7 +558,7 @@ test("recursive object with .check()", () => {
 });
 
 // biome-ignore lint: sadf
-export type RecursiveA = z.ZodUnion<
+type RecursiveA = z.ZodUnion<
   [
     z.ZodObject<{
       a: z.ZodDefault<RecursiveA>;
