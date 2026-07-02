@@ -247,7 +247,7 @@ export const customProcessor: Processor<schemas.$ZodCustom> = (_schema, ctx, _js
   }
 };
 
-export const functionProcessor: Processor<schemas.$ZodFunction> = (_schema, ctx, _json, _params) => {
+const functionProcessor: Processor<schemas.$ZodFunction> = (_schema, ctx, _json, _params) => {
   if (ctx.unrepresentable === "throw") {
     throw new Error("Function types cannot be represented in JSON Schema");
   }
