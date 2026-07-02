@@ -1325,7 +1325,7 @@ function _map<Key extends schemas.$ZodObject, Value extends schemas.$ZodObject>(
 // ZodSet
 export type $ZodSetParams = TypeParams<schemas.$ZodSet, "valueType">;
 // @__NO_SIDE_EFFECTS__
-export function _set<Value extends schemas.$ZodObject>(
+function _set<Value extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodSet>,
   valueType: Value,
   params?: string | $ZodSetParams
