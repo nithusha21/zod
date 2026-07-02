@@ -1238,7 +1238,7 @@ function _discriminatedUnion<
 // ZodIntersection
 export type $ZodIntersectionParams = TypeParams<schemas.$ZodIntersection, "left" | "right">;
 // @__NO_SIDE_EFFECTS__
-export function _intersection<T extends schemas.$ZodObject, U extends schemas.$ZodObject>(
+function _intersection<T extends schemas.$ZodObject, U extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodIntersection>,
   left: T,
   right: U
