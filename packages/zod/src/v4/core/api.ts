@@ -1498,7 +1498,7 @@ export function _nonoptional<T extends schemas.$ZodObject>(
 // ZodSuccess
 export type $ZodSuccessParams = TypeParams<schemas.$ZodSuccess, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _success<T extends schemas.$ZodObject>(
+function _success<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodSuccess>,
   innerType: T
 ): schemas.$ZodSuccess<T> {
