@@ -33,7 +33,7 @@ export const uuid = (version?: number | undefined): RegExp => {
     `^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${version}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`
   );
 };
-export const uuid4: RegExp = /*@__PURE__*/ uuid(4);
+const uuid4: RegExp = /*@__PURE__*/ uuid(4);
 export const uuid6: RegExp = /*@__PURE__*/ uuid(6);
 const uuid7: RegExp = /*@__PURE__*/ uuid(7);
 
