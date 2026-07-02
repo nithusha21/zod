@@ -1466,7 +1466,7 @@ export function _nullable<T extends schemas.$ZodObject>(
 // ZodDefault
 export type $ZodDefaultParams = TypeParams<schemas.$ZodDefault, "innerType" | "defaultValue">;
 // @__NO_SIDE_EFFECTS__
-export function _default<T extends schemas.$ZodObject>(
+function _default<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodDefault>,
   innerType: T,
   defaultValue: util.NoUndefined<core.output<T>> | (() => util.NoUndefined<core.output<T>>)
