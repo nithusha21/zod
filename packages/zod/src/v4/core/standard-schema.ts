@@ -106,7 +106,7 @@ export declare namespace StandardJSONSchemaV1 {
   }
 
   /** The Standard JSON Schema converter interface. */
-  export interface Converter {
+  interface Converter {
     /** Converts the input type to JSON Schema. May throw if conversion is not supported. */
     readonly input: (options: StandardJSONSchemaV1.Options) => Record<string, unknown>;
     /** Converts the output type to JSON Schema. May throw if conversion is not supported. */
