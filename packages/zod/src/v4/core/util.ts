@@ -581,7 +581,7 @@ type CleanKey<T extends PropertyKey> = T extends `?${infer K}` ? K : T extends `
 type ToCleanMap<T extends schemas.$ZodLooseShape> = {
   [k in keyof T]: k extends `?${infer K}` ? K : k extends `${infer K}?` ? K : k;
 };
-export type FromCleanMap<T extends schemas.$ZodLooseShape> = {
+type FromCleanMap<T extends schemas.$ZodLooseShape> = {
   [k in keyof T as k extends `?${infer K}` ? K : k extends `${infer K}?` ? K : k]: k;
 };
 
