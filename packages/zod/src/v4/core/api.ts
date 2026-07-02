@@ -1193,7 +1193,7 @@ export function _union<const T extends readonly schemas.$ZodObject[]>(
 
 // ZodXor
 export type $ZodXorParams = TypeParams<schemas.$ZodXor, "options">;
-export function _xor<const T extends readonly schemas.$ZodObject[]>(
+function _xor<const T extends readonly schemas.$ZodObject[]>(
   Class: util.SchemaClass<schemas.$ZodXor>,
   options: T,
   params?: string | $ZodXorParams
