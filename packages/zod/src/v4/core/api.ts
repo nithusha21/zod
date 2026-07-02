@@ -1381,7 +1381,7 @@ export function _enum(Class: util.SchemaClass<schemas.$ZodEnum>, values: any, pa
  * z.enum(Colors);
  * ```
  */
-export function _nativeEnum<T extends util.EnumLike>(
+function _nativeEnum<T extends util.EnumLike>(
   Class: util.SchemaClass<schemas.$ZodEnum>,
   entries: T,
   params?: string | $ZodEnumParams
