@@ -1427,7 +1427,7 @@ export function _file(Class: util.SchemaClass<schemas.$ZodFile>, params?: string
 // ZodTransform
 export type $ZodTransformParams = TypeParams<schemas.$ZodTransform, "transform">;
 // @__NO_SIDE_EFFECTS__
-export function _transform<I = unknown, O = I>(
+function _transform<I = unknown, O = I>(
   Class: util.SchemaClass<schemas.$ZodTransform>,
   fn: (input: I, ctx?: schemas.ParsePayload) => O
 ): schemas.$ZodTransform<Awaited<O>, I> {
