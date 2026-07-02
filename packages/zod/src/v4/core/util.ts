@@ -202,7 +202,7 @@ export function assertIs<T>(_arg: T): void {}
 function assertNever(_x: never): never {
   throw new Error("Unexpected value in exhaustive check");
 }
-export function assert<T>(_: any): asserts _ is T {}
+function assert<T>(_: any): asserts _ is T {}
 
 export function getEnumValues(entries: EnumLike): EnumValue[] {
   const numericValues = Object.values(entries).filter((v) => typeof v === "number");
