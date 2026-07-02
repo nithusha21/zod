@@ -69,7 +69,7 @@ export declare namespace StandardSchemaV1 {
   }
 
   /** The issue interface of the failure output. */
-  export interface Issue {
+  interface Issue {
     /** The error message of the issue. */
     readonly message: string;
     /** The path of the issue, if any. */
