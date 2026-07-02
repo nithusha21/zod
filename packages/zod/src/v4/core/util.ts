@@ -313,7 +313,7 @@ function cloneDef(schema: schemas.$ZodType): any {
   return mergeDefs(schema._zod.def);
 }
 
-export function getElementAtPath(obj: any, path: (string | number)[] | null | undefined): any {
+function getElementAtPath(obj: any, path: (string | number)[] | null | undefined): any {
   if (!path) return obj;
   return path.reduce((acc, key) => acc?.[key], obj);
 }
