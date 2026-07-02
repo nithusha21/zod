@@ -1511,7 +1511,7 @@ export function _success<T extends schemas.$ZodObject>(
 // ZodCatch
 export type $ZodCatchParams = TypeParams<schemas.$ZodCatch, "innerType" | "catchValue">;
 // @__NO_SIDE_EFFECTS__
-export function _catch<T extends schemas.$ZodObject>(
+function _catch<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodCatch>,
   innerType: T,
   catchValue: core.output<T> | ((ctx: schemas.$ZodCatchCtx) => core.output<T>)
