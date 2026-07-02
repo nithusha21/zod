@@ -1585,7 +1585,7 @@ export function _lazy<T extends schemas.$ZodType>(
 // ZodPromise
 export type $ZodPromiseParams = TypeParams<schemas.$ZodPromise, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _promise<T extends schemas.$ZodObject>(
+function _promise<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodPromise>,
   innerType: T
 ): schemas.$ZodPromise<T> {
