@@ -528,7 +528,7 @@ export function normalizeParams<T>(_params: T): Normalize<T> {
   return params;
 }
 
-export function createTransparentProxy<T extends object>(getter: () => T): T {
+function createTransparentProxy<T extends object>(getter: () => T): T {
   let target: T;
   return new Proxy(
     {},
