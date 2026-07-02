@@ -50,7 +50,7 @@ export declare namespace StandardSchemaV1 {
   export type Result<Output> = SuccessResult<Output> | FailureResult;
 
   /** The result interface if validation succeeds. */
-  export interface SuccessResult<Output> {
+  interface SuccessResult<Output> {
     /** The typed output value. */
     readonly value: Output;
     /** The absence of issues indicates success. */
