@@ -922,7 +922,7 @@ export function issue(...args: [string | errors.$ZodRawIssue, any?, any?]): erro
   return { ...iss };
 }
 
-export function cleanEnum(obj: Record<string, EnumValue>): EnumValue[] {
+function cleanEnum(obj: Record<string, EnumValue>): EnumValue[] {
   return Object.entries(obj)
     .filter(([k, _]) => {
       // return true if NaN, meaning it's not a number, thus a string key
