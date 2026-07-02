@@ -1557,7 +1557,7 @@ export function _readonly<T extends schemas.$ZodObject>(
 // ZodTemplateLiteral
 export type $ZodTemplateLiteralParams = TypeParams<schemas.$ZodTemplateLiteral, "parts">;
 // @__NO_SIDE_EFFECTS__
-export function _templateLiteral<const Parts extends schemas.$ZodTemplateLiteralPart[]>(
+function _templateLiteral<const Parts extends schemas.$ZodTemplateLiteralPart[]>(
   Class: util.SchemaClass<schemas.$ZodTemplateLiteral>,
   parts: Parts,
   params?: string | $ZodTemplateLiteralParams
