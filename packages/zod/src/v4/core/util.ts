@@ -135,7 +135,7 @@ export type Prettify<T> = {
 export type NoNeverKeys<T> = {
   [k in keyof T]: [T[k]] extends [never] ? never : k;
 }[keyof T];
-export type NoNever<T> = Identity<{
+type NoNever<T> = Identity<{
   [k in NoNeverKeys<T>]: k extends keyof T ? T[k] : never;
 }>;
 export type Extend<A extends SomeObject, B extends SomeObject> = Flatten<
