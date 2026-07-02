@@ -151,7 +151,7 @@ export type Extend<A extends SomeObject, B extends SomeObject> = Flatten<
 
 export type TupleItems = ReadonlyArray<schemas.SomeType>;
 export type AnyFunc = (...args: any[]) => any;
-export type IsProp<T, K extends keyof T> = T[K] extends AnyFunc ? never : K;
+type IsProp<T, K extends keyof T> = T[K] extends AnyFunc ? never : K;
 export type MaybeAsync<T> = T | Promise<T>;
 type KeyOf<T> = keyof OmitIndexSignature<T>;
 export type OmitIndexSignature<T> = {
