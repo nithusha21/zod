@@ -47,7 +47,7 @@ export declare namespace StandardSchemaV1 {
   }
 
   /** The result interface of the validate function. */
-  export type Result<Output> = SuccessResult<Output> | FailureResult;
+  type Result<Output> = SuccessResult<Output> | FailureResult;
 
   /** The result interface if validation succeeds. */
   interface SuccessResult<Output> {
