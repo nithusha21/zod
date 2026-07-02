@@ -6,7 +6,7 @@ export interface StandardTypedV1<Input = unknown, Output = Input> {
 
 export declare namespace StandardTypedV1 {
   /** The Standard properties interface. */
-  export interface Props<Input = unknown, Output = Input> {
+  interface Props<Input = unknown, Output = Input> {
     /** The version number of the standard. */
     readonly version: 1;
     /** The vendor name of the schema library. */
@@ -38,7 +38,7 @@ export interface StandardSchemaV1<Input = unknown, Output = Input> {
 
 export declare namespace StandardSchemaV1 {
   /** The Standard Schema properties interface. */
-  export interface Props<Input = unknown, Output = Input> extends StandardTypedV1.Props<Input, Output> {
+  interface Props<Input = unknown, Output = Input> extends StandardTypedV1.Props<Input, Output> {
     /** Validates unknown input values. */
     readonly validate: (
       value: unknown,
@@ -100,7 +100,7 @@ export interface StandardJSONSchemaV1<Input = unknown, Output = Input> {
 
 export declare namespace StandardJSONSchemaV1 {
   /** The Standard JSON Schema properties interface. */
-  export interface Props<Input = unknown, Output = Input> extends StandardTypedV1.Props<Input, Output> {
+  interface Props<Input = unknown, Output = Input> extends StandardTypedV1.Props<Input, Output> {
     /** Methods for generating the input/output JSON Schema. */
     readonly jsonSchema: Converter;
   }
