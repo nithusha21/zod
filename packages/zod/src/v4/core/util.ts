@@ -160,7 +160,7 @@ export type OmitIndexSignature<T> = {
 type ExtractIndexSignature<T> = {
   [K in keyof T as string extends K ? K : K extends string ? never : K]: T[K];
 };
-export type Keys<T extends object> = keyof OmitIndexSignature<T>;
+type Keys<T extends object> = keyof OmitIndexSignature<T>;
 
 export type SchemaClass<T extends schemas.SomeType> = {
   new (def: T["_zod"]["def"]): T;
