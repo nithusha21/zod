@@ -197,7 +197,7 @@ export function assertNotEqual<A, B>(val: AssertNotEqual<A, B>): AssertNotEqual<
   return val;
 }
 
-export function assertIs<T>(_arg: T): void {}
+function assertIs<T>(_arg: T): void {}
 
 function assertNever(_x: never): never {
   throw new Error("Unexpected value in exhaustive check");
