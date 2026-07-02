@@ -1179,7 +1179,7 @@ export type $ZodObjectParams = TypeParams<schemas.$ZodObject, "shape" | "catchal
 // ZodUnion
 export type $ZodUnionParams = TypeParams<schemas.$ZodUnion, "options">;
 // @__NO_SIDE_EFFECTS__
-export function _union<const T extends readonly schemas.$ZodObject[]>(
+function _union<const T extends readonly schemas.$ZodObject[]>(
   Class: util.SchemaClass<schemas.$ZodUnion>,
   options: T,
   params?: string | $ZodUnionParams
