@@ -63,7 +63,7 @@ export declare namespace StandardSchemaV1 {
   }
 
   /** The result interface if validation fails. */
-  export interface FailureResult {
+  interface FailureResult {
     /** The issues of failed validation. */
     readonly issues: ReadonlyArray<Issue>;
   }
