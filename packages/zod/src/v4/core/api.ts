@@ -1572,7 +1572,7 @@ function _templateLiteral<const Parts extends schemas.$ZodTemplateLiteralPart[]>
 // ZodLazy
 export type $ZodLazyParams = TypeParams<schemas.$ZodLazy, "getter">;
 // @__NO_SIDE_EFFECTS__
-export function _lazy<T extends schemas.$ZodType>(
+function _lazy<T extends schemas.$ZodType>(
   Class: util.SchemaClass<schemas.$ZodLazy>,
   getter: () => T
 ): schemas.$ZodLazy<T> {
