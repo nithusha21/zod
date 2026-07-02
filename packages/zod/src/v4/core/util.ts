@@ -411,7 +411,7 @@ export function shallowClone(o: any): any {
   return o;
 }
 
-export function numKeys(data: any): number {
+function numKeys(data: any): number {
   let keyCount = 0;
   for (const key in data) {
     if (Object.prototype.hasOwnProperty.call(data, key)) {
