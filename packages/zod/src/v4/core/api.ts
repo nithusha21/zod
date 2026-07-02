@@ -1308,7 +1308,7 @@ export function _record<Key extends schemas.$ZodRecordKey, Value extends schemas
 // ZodMap
 export type $ZodMapParams = TypeParams<schemas.$ZodMap, "keyType" | "valueType">;
 // @__NO_SIDE_EFFECTS__
-export function _map<Key extends schemas.$ZodObject, Value extends schemas.$ZodObject>(
+function _map<Key extends schemas.$ZodObject, Value extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodMap>,
   keyType: Key,
   valueType: Value,
