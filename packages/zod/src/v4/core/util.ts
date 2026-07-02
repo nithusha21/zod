@@ -189,7 +189,7 @@ export type PropValues = Record<string, Set<Primitive>>;
 export type PrimitiveSet = Set<Primitive>;
 
 // functions
-export function assertEqual<A, B>(val: AssertEqual<A, B>): AssertEqual<A, B> {
+function assertEqual<A, B>(val: AssertEqual<A, B>): AssertEqual<A, B> {
   return val;
 }
 
