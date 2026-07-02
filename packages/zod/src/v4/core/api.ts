@@ -1483,7 +1483,7 @@ function _default<T extends schemas.$ZodObject>(
 // ZodNonOptional
 export type $ZodNonOptionalParams = TypeParams<schemas.$ZodNonOptional, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _nonoptional<T extends schemas.$ZodObject>(
+function _nonoptional<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodNonOptional>,
   innerType: T,
   params?: string | $ZodNonOptionalParams
