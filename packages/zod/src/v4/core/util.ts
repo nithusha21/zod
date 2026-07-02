@@ -309,7 +309,7 @@ export function mergeDefs(...defs: Record<string, any>[]): any {
   return Object.defineProperties({}, mergedDescriptors);
 }
 
-export function cloneDef(schema: schemas.$ZodType): any {
+function cloneDef(schema: schemas.$ZodType): any {
   return mergeDefs(schema._zod.def);
 }
 
