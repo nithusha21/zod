@@ -566,7 +566,7 @@ export const lazyProcessor: Processor<schemas.$ZodLazy> = (schema, ctx, _json, p
 
 // ==================== ALL PROCESSORS ====================
 
-export const allProcessors: Record<string, Processor<any>> = {
+const allProcessors: Record<string, Processor<any>> = {
   string: stringProcessor,
   number: numberProcessor,
   boolean: booleanProcessor,
