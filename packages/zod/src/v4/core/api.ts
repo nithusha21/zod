@@ -1218,7 +1218,7 @@ export interface $ZodTypeDiscriminable<Disc extends string = string> extends sch
 
 export type $ZodDiscriminatedUnionParams = TypeParams<schemas.$ZodDiscriminatedUnion, "options" | "discriminator">;
 // @__NO_SIDE_EFFECTS__
-export function _discriminatedUnion<
+function _discriminatedUnion<
   Types extends [$ZodTypeDiscriminable<Disc>, ...$ZodTypeDiscriminable<Disc>[]],
   Disc extends string,
 >(
