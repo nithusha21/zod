@@ -57,7 +57,7 @@ export declare namespace StandardSchemaV1 {
     readonly issues?: undefined;
   }
 
-  export interface Options {
+  interface Options {
     /** Implicit support for additional vendor-specific parameters, if needed. */
     readonly libraryOptions?: Record<string, unknown> | undefined;
   }
@@ -129,7 +129,7 @@ export declare namespace StandardJSONSchemaV1 {
     | ({} & string);
 
   /** The options for the input/output methods. */
-  export interface Options {
+  interface Options {
     /** Specifies the target version of the generated JSON Schema. Support for all versions is on a best-effort basis. If a given version is not supported, the library should throw. */
     readonly target: Target;
 
