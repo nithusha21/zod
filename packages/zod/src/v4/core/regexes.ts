@@ -34,7 +34,7 @@ export const uuid = (version?: number | undefined): RegExp => {
   );
 };
 const uuid4: RegExp = /*@__PURE__*/ uuid(4);
-export const uuid6: RegExp = /*@__PURE__*/ uuid(6);
+const uuid6: RegExp = /*@__PURE__*/ uuid(6);
 const uuid7: RegExp = /*@__PURE__*/ uuid(7);
 
 /** Practical email validation */
