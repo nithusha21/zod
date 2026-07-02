@@ -77,7 +77,7 @@ export declare namespace StandardSchemaV1 {
   }
 
   /** The path segment interface of the issue. */
-  export interface PathSegment {
+  interface PathSegment {
     /** The key representing a path segment. */
     readonly key: PropertyKey;
   }
