@@ -1440,7 +1440,7 @@ export function _transform<I = unknown, O = I>(
 // ZodOptional
 export type $ZodOptionalParams = TypeParams<schemas.$ZodOptional, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _optional<T extends schemas.$ZodObject>(
+function _optional<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodOptional>,
   innerType: T
 ): schemas.$ZodOptional<T> {
