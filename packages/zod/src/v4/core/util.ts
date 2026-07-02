@@ -94,7 +94,7 @@ export type MakeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K
 
 type Exactly<T, X> = T & Record<Exclude<keyof X, keyof T>, never>;
 export type NoUndefined<T> = T extends undefined ? never : T;
-export type Whatever = {} | undefined | null;
+type Whatever = {} | undefined | null;
 export type LoosePartial<T extends object> = InexactPartial<T> & {
   [k: string]: unknown;
 };
