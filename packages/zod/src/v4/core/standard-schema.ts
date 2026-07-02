@@ -121,7 +121,7 @@ export declare namespace StandardJSONSchemaV1 {
    *
    * All other targets can be implemented on a best-effort basis. Libraries should throw if they don't support a specified target.
    */
-  export type Target =
+  type Target =
     | "draft-2020-12"
     | "draft-07"
     | "openapi-3.0"
