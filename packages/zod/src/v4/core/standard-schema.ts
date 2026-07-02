@@ -24,7 +24,7 @@ export declare namespace StandardTypedV1 {
   }
 
   /** Infers the input type of a Standard. */
-  export type InferInput<Schema extends StandardTypedV1> = NonNullable<Schema["~standard"]["types"]>["input"];
+  type InferInput<Schema extends StandardTypedV1> = NonNullable<Schema["~standard"]["types"]>["input"];
 
   /** Infers the output type of a Standard. */
   type InferOutput<Schema extends StandardTypedV1> = NonNullable<Schema["~standard"]["types"]>["output"];
@@ -86,7 +86,7 @@ export declare namespace StandardSchemaV1 {
   interface Types<Input = unknown, Output = Input> extends StandardTypedV1.Types<Input, Output> {}
 
   /** Infers the input type of a Standard. */
-  export type InferInput<Schema extends StandardTypedV1> = StandardTypedV1.InferInput<Schema>;
+  type InferInput<Schema extends StandardTypedV1> = StandardTypedV1.InferInput<Schema>;
 
   /** Infers the output type of a Standard. */
   type InferOutput<Schema extends StandardTypedV1> = StandardTypedV1.InferOutput<Schema>;
@@ -141,7 +141,7 @@ export declare namespace StandardJSONSchemaV1 {
   interface Types<Input = unknown, Output = Input> extends StandardTypedV1.Types<Input, Output> {}
 
   /** Infers the input type of a Standard. */
-  export type InferInput<Schema extends StandardTypedV1> = StandardTypedV1.InferInput<Schema>;
+  type InferInput<Schema extends StandardTypedV1> = StandardTypedV1.InferInput<Schema>;
 
   /** Infers the output type of a Standard. */
   type InferOutput<Schema extends StandardTypedV1> = StandardTypedV1.InferOutput<Schema>;
