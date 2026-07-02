@@ -1453,7 +1453,7 @@ export function _optional<T extends schemas.$ZodObject>(
 // ZodNullable
 export type $ZodNullableParams = TypeParams<schemas.$ZodNullable, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _nullable<T extends schemas.$ZodObject>(
+function _nullable<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodNullable>,
   innerType: T
 ): schemas.$ZodNullable<T> {
