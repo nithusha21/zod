@@ -157,7 +157,7 @@ export type KeyOf<T> = keyof OmitIndexSignature<T>;
 export type OmitIndexSignature<T> = {
   [K in keyof T as string extends K ? never : K extends string ? K : never]: T[K];
 };
-export type ExtractIndexSignature<T> = {
+type ExtractIndexSignature<T> = {
   [K in keyof T as string extends K ? K : K extends string ? never : K]: T[K];
 };
 export type Keys<T extends object> = keyof OmitIndexSignature<T>;
