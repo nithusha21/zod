@@ -1,5 +1,5 @@
 /** The Standard interface. */
-export interface StandardTypedV1<Input = unknown, Output = Input> {
+interface StandardTypedV1<Input = unknown, Output = Input> {
   /** The Standard properties. */
   readonly "~standard": StandardTypedV1.Props<Input, Output>;
 }
