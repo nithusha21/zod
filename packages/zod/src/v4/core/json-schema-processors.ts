@@ -237,7 +237,7 @@ export const fileProcessor: Processor<schemas.$ZodFile> = (schema, _ctx, json, _
   }
 };
 
-export const successProcessor: Processor<schemas.$ZodSuccess> = (_schema, _ctx, json, _params) => {
+const successProcessor: Processor<schemas.$ZodSuccess> = (_schema, _ctx, json, _params) => {
   (json as JSONSchema.BooleanSchema).type = "boolean";
 };
 
