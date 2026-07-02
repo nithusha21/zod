@@ -205,7 +205,7 @@ export const nanProcessor: Processor<schemas.$ZodNaN> = (_schema, ctx, _json, _p
   }
 };
 
-export const templateLiteralProcessor: Processor<schemas.$ZodTemplateLiteral> = (schema, _ctx, json, _params) => {
+const templateLiteralProcessor: Processor<schemas.$ZodTemplateLiteral> = (schema, _ctx, json, _params) => {
   const _json = json as JSONSchema.StringSchema;
   const pattern = schema._zod.pattern;
   if (!pattern) throw new Error("Pattern not found in template literal");
