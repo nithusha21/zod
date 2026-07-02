@@ -1544,7 +1544,7 @@ function _pipe<
 // ZodReadonly
 export type $ZodReadonlyParams = TypeParams<schemas.$ZodReadonly, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _readonly<T extends schemas.$ZodObject>(
+function _readonly<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodReadonly>,
   innerType: T
 ): schemas.$ZodReadonly<T> {
