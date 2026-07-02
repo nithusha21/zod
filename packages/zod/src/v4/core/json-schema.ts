@@ -1,4 +1,4 @@
-export type Schema =
+type Schema =
   | ObjectSchema
   | ArraySchema
   | StringSchema

@@ -17,7 +17,7 @@ import {
  * Parameters for the emit method of JSONSchemaGenerator.
  * @deprecated Use toJSONSchema function instead
  */
-export type EmitParams = Pick<JSONSchemaGeneratorParams, "cycles" | "reused" | "external">;
+type EmitParams = Pick<JSONSchemaGeneratorParams, "cycles" | "reused" | "external">;
 
 /**
  * Parameters for JSONSchemaGenerator constructor.

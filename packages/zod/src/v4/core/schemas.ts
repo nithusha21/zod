@@ -4273,7 +4273,7 @@ export type ConvertPartsToStringTuple<Parts extends $ZodTemplateLiteralPart[]> =
       : never;
 };
 
-export type ToTemplateLiteral<Parts extends $ZodTemplateLiteralPart[]> = ConcatenateTupleOfStrings<
+type ToTemplateLiteral<Parts extends $ZodTemplateLiteralPart[]> = ConcatenateTupleOfStrings<
   ConvertPartsToStringTuple<Parts>
 >;
 // type lkjasd = ConcatenateTupleOfStrings<["Hello", " ", "World", "!"]>; // "Hello World!"

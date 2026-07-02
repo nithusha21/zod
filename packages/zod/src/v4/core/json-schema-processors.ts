@@ -205,7 +205,7 @@ export const nanProcessor: Processor<schemas.$ZodNaN> = (_schema, ctx, _json, _p
   }
 };
 
-export const templateLiteralProcessor: Processor<schemas.$ZodTemplateLiteral> = (schema, _ctx, json, _params) => {
+const templateLiteralProcessor: Processor<schemas.$ZodTemplateLiteral> = (schema, _ctx, json, _params) => {
   const _json = json as JSONSchema.StringSchema;
   const pattern = schema._zod.pattern;
   if (!pattern) throw new Error("Pattern not found in template literal");
@@ -237,7 +237,7 @@ export const fileProcessor: Processor<schemas.$ZodFile> = (schema, _ctx, json, _
   }
 };
 
-export const successProcessor: Processor<schemas.$ZodSuccess> = (_schema, _ctx, json, _params) => {
+const successProcessor: Processor<schemas.$ZodSuccess> = (_schema, _ctx, json, _params) => {
   (json as JSONSchema.BooleanSchema).type = "boolean";
 };
 
@@ -247,7 +247,7 @@ export const customProcessor: Processor<schemas.$ZodCustom> = (_schema, ctx, _js
   }
 };
 
-export const functionProcessor: Processor<schemas.$ZodFunction> = (_schema, ctx, _json, _params) => {
+const functionProcessor: Processor<schemas.$ZodFunction> = (_schema, ctx, _json, _params) => {
   if (ctx.unrepresentable === "throw") {
     throw new Error("Function types cannot be represented in JSON Schema");
   }
@@ -566,7 +566,7 @@ export const lazyProcessor: Processor<schemas.$ZodLazy> = (schema, ctx, _json, p
 
 // ==================== ALL PROCESSORS ====================
 
-export const allProcessors: Record<string, Processor<any>> = {
+const allProcessors: Record<string, Processor<any>> = {
   string: stringProcessor,
   number: numberProcessor,
   boolean: booleanProcessor,

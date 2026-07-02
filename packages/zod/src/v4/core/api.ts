@@ -1179,7 +1179,7 @@ export type $ZodObjectParams = TypeParams<schemas.$ZodObject, "shape" | "catchal
 // ZodUnion
 export type $ZodUnionParams = TypeParams<schemas.$ZodUnion, "options">;
 // @__NO_SIDE_EFFECTS__
-export function _union<const T extends readonly schemas.$ZodObject[]>(
+function _union<const T extends readonly schemas.$ZodObject[]>(
   Class: util.SchemaClass<schemas.$ZodUnion>,
   options: T,
   params?: string | $ZodUnionParams
@@ -1193,7 +1193,7 @@ export function _union<const T extends readonly schemas.$ZodObject[]>(
 
 // ZodXor
 export type $ZodXorParams = TypeParams<schemas.$ZodXor, "options">;
-export function _xor<const T extends readonly schemas.$ZodObject[]>(
+function _xor<const T extends readonly schemas.$ZodObject[]>(
   Class: util.SchemaClass<schemas.$ZodXor>,
   options: T,
   params?: string | $ZodXorParams
@@ -1218,7 +1218,7 @@ export interface $ZodTypeDiscriminable<Disc extends string = string> extends sch
 
 export type $ZodDiscriminatedUnionParams = TypeParams<schemas.$ZodDiscriminatedUnion, "options" | "discriminator">;
 // @__NO_SIDE_EFFECTS__
-export function _discriminatedUnion<
+function _discriminatedUnion<
   Types extends [$ZodTypeDiscriminable<Disc>, ...$ZodTypeDiscriminable<Disc>[]],
   Disc extends string,
 >(
@@ -1238,7 +1238,7 @@ export function _discriminatedUnion<
 // ZodIntersection
 export type $ZodIntersectionParams = TypeParams<schemas.$ZodIntersection, "left" | "right">;
 // @__NO_SIDE_EFFECTS__
-export function _intersection<T extends schemas.$ZodObject, U extends schemas.$ZodObject>(
+function _intersection<T extends schemas.$ZodObject, U extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodIntersection>,
   left: T,
   right: U
@@ -1291,7 +1291,7 @@ export function _tuple(
 // ZodRecord
 export type $ZodRecordParams = TypeParams<schemas.$ZodRecord, "keyType" | "valueType">;
 // @__NO_SIDE_EFFECTS__
-export function _record<Key extends schemas.$ZodRecordKey, Value extends schemas.$ZodObject>(
+function _record<Key extends schemas.$ZodRecordKey, Value extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodRecord>,
   keyType: Key,
   valueType: Value,
@@ -1308,7 +1308,7 @@ export function _record<Key extends schemas.$ZodRecordKey, Value extends schemas
 // ZodMap
 export type $ZodMapParams = TypeParams<schemas.$ZodMap, "keyType" | "valueType">;
 // @__NO_SIDE_EFFECTS__
-export function _map<Key extends schemas.$ZodObject, Value extends schemas.$ZodObject>(
+function _map<Key extends schemas.$ZodObject, Value extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodMap>,
   keyType: Key,
   valueType: Value,
@@ -1325,7 +1325,7 @@ export function _map<Key extends schemas.$ZodObject, Value extends schemas.$ZodO
 // ZodSet
 export type $ZodSetParams = TypeParams<schemas.$ZodSet, "valueType">;
 // @__NO_SIDE_EFFECTS__
-export function _set<Value extends schemas.$ZodObject>(
+function _set<Value extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodSet>,
   valueType: Value,
   params?: string | $ZodSetParams
@@ -1381,7 +1381,7 @@ export function _enum(Class: util.SchemaClass<schemas.$ZodEnum>, values: any, pa
  * z.enum(Colors);
  * ```
  */
-export function _nativeEnum<T extends util.EnumLike>(
+function _nativeEnum<T extends util.EnumLike>(
   Class: util.SchemaClass<schemas.$ZodEnum>,
   entries: T,
   params?: string | $ZodEnumParams
@@ -1427,7 +1427,7 @@ export function _file(Class: util.SchemaClass<schemas.$ZodFile>, params?: string
 // ZodTransform
 export type $ZodTransformParams = TypeParams<schemas.$ZodTransform, "transform">;
 // @__NO_SIDE_EFFECTS__
-export function _transform<I = unknown, O = I>(
+function _transform<I = unknown, O = I>(
   Class: util.SchemaClass<schemas.$ZodTransform>,
   fn: (input: I, ctx?: schemas.ParsePayload) => O
 ): schemas.$ZodTransform<Awaited<O>, I> {
@@ -1440,7 +1440,7 @@ export function _transform<I = unknown, O = I>(
 // ZodOptional
 export type $ZodOptionalParams = TypeParams<schemas.$ZodOptional, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _optional<T extends schemas.$ZodObject>(
+function _optional<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodOptional>,
   innerType: T
 ): schemas.$ZodOptional<T> {
@@ -1453,7 +1453,7 @@ export function _optional<T extends schemas.$ZodObject>(
 // ZodNullable
 export type $ZodNullableParams = TypeParams<schemas.$ZodNullable, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _nullable<T extends schemas.$ZodObject>(
+function _nullable<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodNullable>,
   innerType: T
 ): schemas.$ZodNullable<T> {
@@ -1466,7 +1466,7 @@ export function _nullable<T extends schemas.$ZodObject>(
 // ZodDefault
 export type $ZodDefaultParams = TypeParams<schemas.$ZodDefault, "innerType" | "defaultValue">;
 // @__NO_SIDE_EFFECTS__
-export function _default<T extends schemas.$ZodObject>(
+function _default<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodDefault>,
   innerType: T,
   defaultValue: util.NoUndefined<core.output<T>> | (() => util.NoUndefined<core.output<T>>)
@@ -1483,7 +1483,7 @@ export function _default<T extends schemas.$ZodObject>(
 // ZodNonOptional
 export type $ZodNonOptionalParams = TypeParams<schemas.$ZodNonOptional, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _nonoptional<T extends schemas.$ZodObject>(
+function _nonoptional<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodNonOptional>,
   innerType: T,
   params?: string | $ZodNonOptionalParams
@@ -1498,7 +1498,7 @@ export function _nonoptional<T extends schemas.$ZodObject>(
 // ZodSuccess
 export type $ZodSuccessParams = TypeParams<schemas.$ZodSuccess, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _success<T extends schemas.$ZodObject>(
+function _success<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodSuccess>,
   innerType: T
 ): schemas.$ZodSuccess<T> {
@@ -1511,7 +1511,7 @@ export function _success<T extends schemas.$ZodObject>(
 // ZodCatch
 export type $ZodCatchParams = TypeParams<schemas.$ZodCatch, "innerType" | "catchValue">;
 // @__NO_SIDE_EFFECTS__
-export function _catch<T extends schemas.$ZodObject>(
+function _catch<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodCatch>,
   innerType: T,
   catchValue: core.output<T> | ((ctx: schemas.$ZodCatchCtx) => core.output<T>)
@@ -1526,7 +1526,7 @@ export function _catch<T extends schemas.$ZodObject>(
 // ZodPipe
 export type $ZodPipeParams = TypeParams<schemas.$ZodPipe, "in" | "out">;
 // @__NO_SIDE_EFFECTS__
-export function _pipe<
+function _pipe<
   const A extends schemas.$ZodType,
   B extends schemas.$ZodType<unknown, core.output<A>> = schemas.$ZodType<unknown, core.output<A>>,
 >(
@@ -1544,7 +1544,7 @@ export function _pipe<
 // ZodReadonly
 export type $ZodReadonlyParams = TypeParams<schemas.$ZodReadonly, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _readonly<T extends schemas.$ZodObject>(
+function _readonly<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodReadonly>,
   innerType: T
 ): schemas.$ZodReadonly<T> {
@@ -1557,7 +1557,7 @@ export function _readonly<T extends schemas.$ZodObject>(
 // ZodTemplateLiteral
 export type $ZodTemplateLiteralParams = TypeParams<schemas.$ZodTemplateLiteral, "parts">;
 // @__NO_SIDE_EFFECTS__
-export function _templateLiteral<const Parts extends schemas.$ZodTemplateLiteralPart[]>(
+function _templateLiteral<const Parts extends schemas.$ZodTemplateLiteralPart[]>(
   Class: util.SchemaClass<schemas.$ZodTemplateLiteral>,
   parts: Parts,
   params?: string | $ZodTemplateLiteralParams
@@ -1572,7 +1572,7 @@ export function _templateLiteral<const Parts extends schemas.$ZodTemplateLiteral
 // ZodLazy
 export type $ZodLazyParams = TypeParams<schemas.$ZodLazy, "getter">;
 // @__NO_SIDE_EFFECTS__
-export function _lazy<T extends schemas.$ZodType>(
+function _lazy<T extends schemas.$ZodType>(
   Class: util.SchemaClass<schemas.$ZodLazy>,
   getter: () => T
 ): schemas.$ZodLazy<T> {
@@ -1585,7 +1585,7 @@ export function _lazy<T extends schemas.$ZodType>(
 // ZodPromise
 export type $ZodPromiseParams = TypeParams<schemas.$ZodPromise, "innerType">;
 // @__NO_SIDE_EFFECTS__
-export function _promise<T extends schemas.$ZodObject>(
+function _promise<T extends schemas.$ZodObject>(
   Class: util.SchemaClass<schemas.$ZodPromise>,
   innerType: T
 ): schemas.$ZodPromise<T> {

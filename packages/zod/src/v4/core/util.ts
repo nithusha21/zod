@@ -25,7 +25,7 @@ export type JWTAlgorithm =
 export type HashAlgorithm = "md5" | "sha1" | "sha256" | "sha384" | "sha512";
 export type HashEncoding = "hex" | "base64" | "base64url";
 export type HashFormat = `${HashAlgorithm}_${HashEncoding}`;
-export type IPVersion = "v4" | "v6";
+type IPVersion = "v4" | "v6";
 export type MimeTypes =
   | "application/json"
   | "application/xml"
@@ -85,16 +85,16 @@ export type ParsedTypes =
 // utils
 export type AssertEqual<T, U> = (<V>() => V extends T ? 1 : 2) extends <V>() => V extends U ? 1 : 2 ? true : false;
 export type AssertNotEqual<T, U> = (<V>() => V extends T ? 1 : 2) extends <V>() => V extends U ? 1 : 2 ? false : true;
-export type AssertExtends<T, U> = T extends U ? T : never;
+type AssertExtends<T, U> = T extends U ? T : never;
 export type IsAny<T> = 0 extends 1 & T ? true : false;
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
-export type OmitKeys<T, K extends string> = Pick<T, Exclude<keyof T, K>>;
+type OmitKeys<T, K extends string> = Pick<T, Exclude<keyof T, K>>;
 export type MakePartial<T, K extends keyof T> = Omit<T, K> & InexactPartial<Pick<T, K>>;
-export type MakeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
+type MakeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
 
-export type Exactly<T, X> = T & Record<Exclude<keyof X, keyof T>, never>;
+type Exactly<T, X> = T & Record<Exclude<keyof X, keyof T>, never>;
 export type NoUndefined<T> = T extends undefined ? never : T;
-export type Whatever = {} | undefined | null;
+type Whatever = {} | undefined | null;
 export type LoosePartial<T extends object> = InexactPartial<T> & {
   [k: string]: unknown;
 };
@@ -103,7 +103,7 @@ export type Writeable<T> = { -readonly [P in keyof T]: T[P] } & {};
 export type InexactPartial<T> = {
   [P in keyof T]?: T[P] | undefined;
 };
-export type EmptyObject = Record<string, never>;
+type EmptyObject = Record<string, never>;
 export type BuiltIn =
   | (((...args: any[]) => any) | (new (...args: any[]) => any))
   | { readonly [Symbol.toStringTag]: string }
@@ -126,7 +126,7 @@ export type MakeReadonly<T> = T extends Map<infer K, infer V>
 export type SomeObject = Record<PropertyKey, any>;
 export type Identity<T> = T;
 export type Flatten<T> = Identity<{ [k in keyof T]: T[k] }>;
-export type Mapped<T> = { [k in keyof T]: T[k] };
+type Mapped<T> = { [k in keyof T]: T[k] };
 export type Prettify<T> = {
   // @ts-ignore
   [K in keyof T]: T[K];
@@ -135,7 +135,7 @@ export type Prettify<T> = {
 export type NoNeverKeys<T> = {
   [k in keyof T]: [T[k]] extends [never] ? never : k;
 }[keyof T];
-export type NoNever<T> = Identity<{
+type NoNever<T> = Identity<{
   [k in NoNeverKeys<T>]: k extends keyof T ? T[k] : never;
 }>;
 export type Extend<A extends SomeObject, B extends SomeObject> = Flatten<
@@ -151,16 +151,16 @@ export type Extend<A extends SomeObject, B extends SomeObject> = Flatten<
 
 export type TupleItems = ReadonlyArray<schemas.SomeType>;
 export type AnyFunc = (...args: any[]) => any;
-export type IsProp<T, K extends keyof T> = T[K] extends AnyFunc ? never : K;
+type IsProp<T, K extends keyof T> = T[K] extends AnyFunc ? never : K;
 export type MaybeAsync<T> = T | Promise<T>;
-export type KeyOf<T> = keyof OmitIndexSignature<T>;
+type KeyOf<T> = keyof OmitIndexSignature<T>;
 export type OmitIndexSignature<T> = {
   [K in keyof T as string extends K ? never : K extends string ? K : never]: T[K];
 };
-export type ExtractIndexSignature<T> = {
+type ExtractIndexSignature<T> = {
   [K in keyof T as string extends K ? K : K extends string ? never : K]: T[K];
 };
-export type Keys<T extends object> = keyof OmitIndexSignature<T>;
+type Keys<T extends object> = keyof OmitIndexSignature<T>;
 
 export type SchemaClass<T extends schemas.SomeType> = {
   new (def: T["_zod"]["def"]): T;
@@ -169,11 +169,11 @@ export type EnumValue = string | number; // | bigint | boolean | symbol;
 export type EnumLike = Readonly<Record<string, EnumValue>>;
 export type ToEnum<T extends EnumValue> = Flatten<{ [k in T]: k }>;
 export type KeysEnum<T extends object> = ToEnum<Exclude<keyof T, symbol>>;
-export type KeysArray<T extends object> = Flatten<(keyof T & string)[]>;
+type KeysArray<T extends object> = Flatten<(keyof T & string)[]>;
 export type Literal = string | number | bigint | boolean | null | undefined;
-export type LiteralArray = Array<Literal>;
+type LiteralArray = Array<Literal>;
 export type Primitive = string | number | symbol | bigint | boolean | null | undefined;
-export type PrimitiveArray = Array<Primitive>;
+type PrimitiveArray = Array<Primitive>;
 export type HasSize = { size: number };
 export type HasLength = { length: number }; // string | Array<unknown> | Set<unknown> | File;
 export type Numeric = number | bigint | Date;
@@ -189,20 +189,20 @@ export type PropValues = Record<string, Set<Primitive>>;
 export type PrimitiveSet = Set<Primitive>;
 
 // functions
-export function assertEqual<A, B>(val: AssertEqual<A, B>): AssertEqual<A, B> {
+function assertEqual<A, B>(val: AssertEqual<A, B>): AssertEqual<A, B> {
   return val;
 }
 
-export function assertNotEqual<A, B>(val: AssertNotEqual<A, B>): AssertNotEqual<A, B> {
+function assertNotEqual<A, B>(val: AssertNotEqual<A, B>): AssertNotEqual<A, B> {
   return val;
 }
 
-export function assertIs<T>(_arg: T): void {}
+function assertIs<T>(_arg: T): void {}
 
-export function assertNever(_x: never): never {
+function assertNever(_x: never): never {
   throw new Error("Unexpected value in exhaustive check");
 }
-export function assert<T>(_: any): asserts _ is T {}
+function assert<T>(_: any): asserts _ is T {}
 
 export function getEnumValues(entries: EnumLike): EnumValue[] {
   const numericValues = Object.values(entries).filter((v) => typeof v === "number");
@@ -281,7 +281,7 @@ export function defineLazy<T, K extends keyof T>(object: T, key: K, getter: () =
   });
 }
 
-export function objectClone(obj: object) {
+function objectClone(obj: object) {
   return Object.create(Object.getPrototypeOf(obj), Object.getOwnPropertyDescriptors(obj));
 }
 
@@ -309,16 +309,16 @@ export function mergeDefs(...defs: Record<string, any>[]): any {
   return Object.defineProperties({}, mergedDescriptors);
 }
 
-export function cloneDef(schema: schemas.$ZodType): any {
+function cloneDef(schema: schemas.$ZodType): any {
   return mergeDefs(schema._zod.def);
 }
 
-export function getElementAtPath(obj: any, path: (string | number)[] | null | undefined): any {
+function getElementAtPath(obj: any, path: (string | number)[] | null | undefined): any {
   if (!path) return obj;
   return path.reduce((acc, key) => acc?.[key], obj);
 }
 
-export function promiseAllObject<T extends object>(promisesObj: T): Promise<{ [k in keyof T]: Awaited<T[k]> }> {
+function promiseAllObject<T extends object>(promisesObj: T): Promise<{ [k in keyof T]: Awaited<T[k]> }> {
   const keys = Object.keys(promisesObj);
   const promises = keys.map((key) => (promisesObj as any)[key]);
 
@@ -411,7 +411,7 @@ export function shallowClone(o: any): any {
   return o;
 }
 
-export function numKeys(data: any): number {
+function numKeys(data: any): number {
   let keyCount = 0;
   for (const key in data) {
     if (Object.prototype.hasOwnProperty.call(data, key)) {
@@ -528,7 +528,7 @@ export function normalizeParams<T>(_params: T): Normalize<T> {
   return params;
 }
 
-export function createTransparentProxy<T extends object>(getter: () => T): T {
+function createTransparentProxy<T extends object>(getter: () => T): T {
   let target: T;
   return new Proxy(
     {},
@@ -577,11 +577,11 @@ export function optionalKeys(shape: schemas.$ZodShape): string[] {
   });
 }
 
-export type CleanKey<T extends PropertyKey> = T extends `?${infer K}` ? K : T extends `${infer K}?` ? K : T;
-export type ToCleanMap<T extends schemas.$ZodLooseShape> = {
+type CleanKey<T extends PropertyKey> = T extends `?${infer K}` ? K : T extends `${infer K}?` ? K : T;
+type ToCleanMap<T extends schemas.$ZodLooseShape> = {
   [k in keyof T]: k extends `?${infer K}` ? K : k extends `${infer K}?` ? K : k;
 };
-export type FromCleanMap<T extends schemas.$ZodLooseShape> = {
+type FromCleanMap<T extends schemas.$ZodLooseShape> = {
   [k in keyof T as k extends `?${infer K}` ? K : k extends `${infer K}?` ? K : k]: k;
 };
 
@@ -809,7 +809,7 @@ export function required(
   return clone(schema, def) as any;
 }
 
-export type Constructor<T, Def extends any[] = any[]> = new (...args: Def) => T;
+type Constructor<T, Def extends any[] = any[]> = new (...args: Def) => T;
 
 // invalid_type | too_big | too_small | invalid_format | not_multiple_of | unrecognized_keys | invalid_union | invalid_key | invalid_element | invalid_value | custom
 export function aborted(x: schemas.ParsePayload, startIndex = 0): boolean {
@@ -922,7 +922,7 @@ export function issue(...args: [string | errors.$ZodRawIssue, any?, any?]): erro
   return { ...iss };
 }
 
-export function cleanEnum(obj: Record<string, EnumValue>): EnumValue[] {
+function cleanEnum(obj: Record<string, EnumValue>): EnumValue[] {
   return Object.entries(obj)
     .filter(([k, _]) => {
       // return true if NaN, meaning it's not a number, thus a string key

@@ -18,7 +18,7 @@ export interface $ZSFString extends $ZSF {
   pattern?: string;
 }
 
-export type NumberTypes = "float32" | "int32" | "uint32" | "float64" | "int64" | "uint64" | "bigint" | "bigdecimal";
+type NumberTypes = "float32" | "int32" | "uint32" | "float64" | "int64" | "uint64" | "bigint" | "bigdecimal";
 
 export interface $ZSFNumber extends $ZSF {
   type: "number";
