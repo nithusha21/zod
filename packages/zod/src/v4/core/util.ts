@@ -103,7 +103,7 @@ export type Writeable<T> = { -readonly [P in keyof T]: T[P] } & {};
 export type InexactPartial<T> = {
   [P in keyof T]?: T[P] | undefined;
 };
-export type EmptyObject = Record<string, never>;
+type EmptyObject = Record<string, never>;
 export type BuiltIn =
   | (((...args: any[]) => any) | (new (...args: any[]) => any))
   | { readonly [Symbol.toStringTag]: string }
